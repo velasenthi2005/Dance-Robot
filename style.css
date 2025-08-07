@@ -1,0 +1,170 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+*{
+    margin:0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins",sans-serif;
+}
+.dan{
+   color: red;
+   margin-bottom: 400px;
+   margin-left: 100px;
+}
+body {
+    margin: 0;
+    background: rgb(255, 252, 252);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    perspective: 800px;
+    
+  }
+  
+  .stage {
+    transform-style: preserve-3d;
+    transform: rotateX(10deg) rotateY(20deg);
+  }
+  
+  .robot {
+    position: relative;
+    width: 100px;
+    height: 200px;
+    animation: dance 2s infinite;
+    transform-style: preserve-3d;
+    margin-bottom: 100px;
+    margin-right: 200px;
+  }
+  
+  .head, .body, .left-arm, .right-arm, .left-leg, .right-leg {
+    position: absolute;
+    background: rgb(102, 26, 26);
+    box-shadow: 0 0 20px rgb(107, 187, 16);
+    border-radius: 10px;
+  }
+  
+  /* Head */
+  .head {
+    width: 60px;
+    height: 60px;
+    top: 0;
+    left: 20px;
+    background: #0ff;
+  }
+  
+  
+    
+  
+  
+  /* Eyes */
+  .eye {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: black;
+    border-radius: 50%;
+    top: 15px;
+  }
+  
+  .left-eye {
+    left: 10px;
+  }
+  
+  .right-eye {
+    right: 10px;
+  }
+  
+  /* Nose */
+  .nose {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: #333;
+    top: 30px;
+    left: 27px;
+    border-radius: 50%;
+  }
+  
+  /* Mouth */
+  .mouth {
+    position: absolute;
+    width: 30px;
+    height: 6px;
+    background: red;
+    top: 45px;
+    left: 15px;
+    border-radius: 10px;
+  }
+  
+  /* Body */
+  .body {
+    width: 80px;
+    height: 80px;
+    top: 60px;
+    left: 10px;
+    background: #00f;
+  }
+  
+  /* Arms */
+  .left-arm, .right-arm {
+    width: 20px;
+    height: 60px;
+    top: 70px;
+    background: #0f0;
+  }
+  
+  .left-arm {
+    left: -20px;
+    transform-origin: top center;
+    animation: arm-move 1s infinite alternate;
+  }
+  
+  .right-arm {
+    right: -20px;
+    transform-origin: top center;
+    animation: arm-move 1s infinite alternate-reverse;
+  }
+  
+  /* Legs */
+  .left-leg, .right-leg {
+    width: 20px;
+    height: 60px;
+    top: 140px;
+    background: #f00;
+   
+}
+  
+  .left-leg {
+    left: 20px;
+    transform-origin: top center;
+    animation: leg-move 1s infinite alternate;
+    
+  }
+  
+  .right-leg {
+    right: 20px;
+    transform-origin: top center;
+    animation: leg-move 1s infinite alternate-reverse;
+  }
+  
+  /* Animations */
+  @keyframes dance {
+    0%, 100% {
+      transform: rotateY(-10deg) translateY(0);
+    }
+    50% {
+      transform: rotateY(10deg) translateY(-10px);
+    }
+  }
+  
+  @keyframes arm-move {
+    0% { transform: rotateZ(0deg); }
+    100% { transform: rotateZ(30deg); }
+  }
+  
+  @keyframes leg-move {
+    0% { transform: rotateX(0deg); }
+    100% { transform: rotateX(30deg); }
+  }
+  
+  
